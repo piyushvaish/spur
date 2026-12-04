@@ -2,6 +2,8 @@
 
 Two small UX improvements to Spur, built as a static replica: plain HTML, CSS and JS, with no build step.
 
+**Design overview:** https://piyushvaish.github.io/spur/design.html
+
 **Live demos**
 - [AI animation](https://piyushvaish.github.io/spur/ai-animation.html): the sparkle icon introduces Spur AI on a user's first visit.
 - [No-website flow](https://piyushvaish.github.io/spur/no-website-flow.html): "I don't have a website" now offers a sample store, so a new brand can keep setting up.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spur onboarding redesign</title>
+  <meta name="description" content="Two Spur onboarding improvements: a sample-store path for brands without a website, and a one-time intro for the AI assistant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --blue:#2450e5; --ink:#17181c; --ink-2:#4a4d55; --ink-3:#6b6f78; --line:#e3e5ea; --bg:#f5f6f8;
+            --red:#b42318; --red-bg:#fdeceb; --green:#146c2e; --green-bg:#e8f6ec; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:1040px; margin:0 auto; padding:40px 20px 56px; }
+    h1 { font-size:clamp(24px,3.6vw,32px); letter-spacing:-.02em; margin:0 0 8px; }
+    .lede { color:var(--ink-2); margin:0 0 20px; max-width:640px; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px; }
+    .btn { display:inline-flex; align-items:center; height:38px; padding:0 16px; border-radius:6px; font-weight:500; font-size:14px; text-decoration:none; }
+    .btn-primary { background:var(--blue); color:#fff; }
+    .btn-primary:hover { background:#1d42c4; }
+    .btn-outline { background:#fff; color:var(--ink); border:1px solid var(--line); }
+    .btn-outline:hover { border-color:#c9ccd4; }
+    h2 { font-size:18px; margin:0 0 4px; letter-spacing:-.01em; }
+    .sub { color:var(--ink-2); margin:0 0 16px; font-size:14px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px; }
+    @media (max-width:720px) { .grid2,.grid3 { grid-template-columns:1fr; } }
+    figure { margin:0; }
+    img { display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line); background:#fff; }
+    figcaption { font-size:13px; color:var(--ink-3); margin-top:6px; }
+    .tag { display:inline-block; font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:99px; margin-bottom:6px; }
+    .before { background:var(--red-bg); color:var(--red); }
+    .after { background:var(--green-bg); color:var(--green); }
+    section + section { margin-top:40px; }
+    .ai { display:grid; grid-template-columns:minmax(0,420px) 1fr; gap:20px; align-items:center; }
+    @media (max-width:720px) { .ai { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Spur onboarding: two small fixes</h1>
+    <p class="lede">Brands without a website hit a dead end during setup, and the AI assistant sits unnoticed in the top bar. Here is how I fixed both.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="no-website-flow.html">Try the no-website flow →</a>
+      <a class="btn btn-outline" href="ai-animation.html">See the AI animation →</a>
+    </div>
+
+    <section>
+      <h2>1 · “No website yet?” → Use a sample store</h2>
+      <p class="sub">Before, the only ways out were a tour of someone else’s account or a sales call. Now the user can keep setting up their own account.</p>
+      <div class="grid2">
+        <figure><span class="tag before">Before</span><img src="design/modal-before.png" alt="Original modal: Explore Spur without an account, or Book a demo call." /></figure>
+        <figure><span class="tag after">After</span><img src="design/modal-after.png" alt="New first option: Use a sample store, marked Recommended." /></figure>
+      </div>
+      <div class="grid3">
+        <figure><img src="design/website-after.png" alt="Website field filled with sample-store.example, a Sample tag and an explanatory notice." /><figcaption>Fills in a sample store and says so, with a one-click “Use my own website”.</figcaption></figure>
+        <figure><img src="design/channel-after.png" alt="Channel step with a sample-store reminder." /><figcaption>Onboarding continues, with a reminder that this is the sample store.</figcaption></figure>
+        <figure><img src="design/home-after.png" alt="Home with a 'You're on sample data' bar." /><figcaption>Home shows “You’re on sample data” until a real site is added.</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>2 · Introducing the AI assistant, once</h2>
+      <div class="ai">
+        <img src="design/star-intro.png" alt="Sparkle icon glowing with a 'Meet Spur AI' tooltip." />
+        <p class="sub" style="margin:0">On a user’s first visit, the sparkle icon glows and shows a short “Meet Spur AI” tooltip. Then it never animates again. With “Reduce motion” on, it only glows.</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

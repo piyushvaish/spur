@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>No-website flow · Spur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --blue: #2450e5;
+  --blue-hover: #1d42c4;
+  --blue-soft: #e4e8f6;
+  --ink: #17181c;
+  --ink-2: #4a4d55;
+  --ink-3: #6b6f78;
+  --line: #e3e5ea;
+  --bg: #f5f6f8;
+  --sidebar: #f8f9fb;
+  --card: #ffffff;
+  --red: #b42318;
+  --red-btn: #b91c1c;
+  --red-bg: #fdeceb;
+  --red-line: #f2aaa6;
+  --blue-card: #e3e7f5;
+  --blue-line: #b9c4ea;
+  --ai-a: #6d5dfc;
+  --ai-b: #2450e5;
+  --ai-c: #22b8cf;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; cursor: pointer; }
+
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ic-sm { width: 14px; height: 14px; }
+
+.app { display: flex; min-height: 100vh; }
+
+/* ───────── Sidebar ───────── */
+.sidebar {
+  width: 215px; flex: none;
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  padding: 16px 8px 10px;
+  position: sticky; top: 0; height: 100vh;
+}
+.brand { display: flex; align-items: center; gap: 8px; padding: 2px 8px 22px; color: var(--ink); text-decoration: none !important; }
+.brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--blue); display: grid; place-items: center; }
+.brand-mark svg { width: 20px; height: 20px; }
+.brand-name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+
+.nav { display: flex; flex-direction: column; gap: 4px; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  height: 32px; padding: 0 8px; border-radius: 7px;
+  color: var(--ink); font-size: 14px; text-decoration: none !important;
+}
+.nav-item .ic { width: 16px; height: 16px; }
+.nav-item:hover { background: #eef0f4; }
+.nav-item.active { background: var(--blue-soft); color: var(--blue); font-weight: 600; }
+.nav-label { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 18px 8px 6px; }
+.nav-bottom { margin-top: auto; }
+
+/* ───────── Top bar ───────── */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  height: 49px; display: flex; align-items: center;
+  padding: 0 16px 0 20px; background: var(--card);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 20;
+}
+.icon-btn {
+  width: 32px; height: 32px; border-radius: 8px; border: 0; background: transparent;
+  display: grid; place-items: center; color: var(--ink); position: relative;
+}
+.icon-btn:hover { background: #f0f1f4; }
+.search {
+  position: absolute; left: calc(50vw - 215px); transform: translateX(-50%);
+  width: 446px; height: 30px; display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--line); border-radius: 8px; padding: 0 6px 0 11px; background: #fff;
+  color: var(--ink-3);
+}
+.search .ic { width: 15px; height: 15px; }
+.search input { flex: 1; border: 0; outline: 0; font: inherit; font-size: 14px; color: var(--ink); background: transparent; }
+.search input::placeholder { color: var(--ink-2); }
+.kbd { font-size: 11px; background: #f0f1f3; border-radius: 4px; padding: 2px 6px; color: var(--ink-2); }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.account { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 4px 6px; border-radius: 8px; color: var(--ink-2); }
+.account:hover { background: #f0f1f4; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: #8b8f97; color: #fff; display: grid; place-items: center; font-size: 13px; }
+.account-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+.account-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+.account-sub { font-size: 11px; color: var(--ink-3); }
+
+/* ───────── Trial banner ───────── */
+.trial-banner {
+  display: flex; align-items: center; gap: 12px;
+  padding: 7px 20px 7px 20px; background: #e6e9f4; border-bottom: 1px solid #d9deef;
+  color: var(--ink); font-size: 12.5px;
+}
+.trial-banner > .ic { color: var(--blue); width: 15px; height: 15px; }
+.trial-banner p { margin: 0; flex: 1; }
+.trial-banner .btn-sm .ic { margin-right: 4px; }
+
+/* ───────── Buttons ───────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 10px; border-radius: 4px; border: 1px solid transparent;
+  font-size: 14px; font-weight: 500;
+}
+.btn-sm { height: 21px; padding: 0 7px; font-size: 12.5px; border-radius: 3px; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-hover); }
+.btn-danger { background: var(--red-btn); color: #fff; }
+.btn-danger:hover { background: #991b1b; }
+.btn-outline { background: #fff; border-color: var(--line); color: var(--ink); height: 31px; border-radius: 6px; font-weight: 400; }
+.btn-outline .ic { width: 15px; height: 15px; }
+.btn-link { border: 0; background: none; color: var(--blue); font-weight: 500; padding: 0 8px; font-size: 14px; }
+
+/* ───────── Content ───────── */
+.content { width: 100%; max-width: 1072px; margin: 0 auto; padding: 26px 0 60px; }
+h1 { font-size: 23px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 6px; }
+.sub { color: var(--ink-2); margin: 0 0 30px; font-size: 14px; }
+.needs { font-size: 14px; font-weight: 400; margin: 0 0 9px 3px; }
+.needs strong { font-weight: 500; }
+.needs span { color: var(--ink-3); }
+
+.alerts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+.alert { display: flex; gap: 14px; padding: 15px 18px 16px 15px; border-radius: 7px; border: 1px solid; min-height: 152px; }
+.alert p { margin: 0; line-height: 1.4; font-size: 14px; }
+.alert-body { display: flex; flex-direction: column; flex: 1; }
+.alert-actions { margin-top: auto; display: flex; align-items: center; gap: 12px; padding-top: 16px; }
+.alert-icon { width: 32px; height: 32px; border-radius: 6px; display: grid; place-items: center; flex: none; }
+.alert-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.alert-red { background: var(--red-bg); border-color: var(--red-line); color: var(--red); }
+.alert-red .alert-icon { background: #f8d1ce; }
+.alert-red strong { font-weight: 600; }
+.alert-blue { background: var(--blue-card); border-color: var(--blue-line); color: var(--ink-2); }
+.alert-blue .alert-icon { background: #ccd5f1; color: var(--blue); }
+.alert-blue strong { color: var(--blue); font-weight: 600; }
+
+.section-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; min-height: 31px; }
+.section-head h3 { margin: 0; font-size: 14px; font-weight: 600; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.results { display: grid; grid-template-columns: 1fr 1fr; padding: 34px 20px 20px; margin-bottom: 40px; }
+.big-num { font-size: 30px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 18px; }
+.muted { color: var(--ink-2); margin: 0 0 14px; }
+.results .muted:last-child { margin-bottom: 0; }
+.results-chart { display: flex; flex-direction: column; justify-content: flex-end; padding-left: 18px; }
+.flatline { border-top: 1.5px dashed #cfd2d8; margin: 0 0 8px; }
+.chart-axis { display: flex; justify-content: space-between; color: var(--ink-3); font-size: 11px; }
+
+.running { padding: 16px 16px 20px; }
+.running-label { display: flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 12.5px; margin-bottom: 18px; }
+.running .big-num { margin-bottom: 8px; }
+
+/* ═════════════════════════════════════════════════════════════
+   AI SPARKLE — first-visit attention animation
+   States (set by ai-spark.js on #aiSpark):
+     .is-intro   → plays the one-time intro (rings, twinkle, tooltip)
+     .is-open    → Ask-AI panel is open
+   ═════════════════════════════════════════════════════════════ */
+.ai-spark { position: relative; }
+.ai-spark-btn { overflow: visible; }
+.ai-spark-icon { position: relative; z-index: 1; transition: color .3s; }
+.ai-spark-ring { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; }
+
+/* Intro: icon picks up a gradient-tinted colour + glowing halo */
+.ai-spark.is-intro .ai-spark-btn {
+  background: radial-gradient(circle, rgba(109,93,252,.16) 0%, rgba(109,93,252,0) 70%);
+  border-radius: 50%;
+}
+.ai-spark.is-intro .ai-spark-icon {
+  color: var(--ai-a);
+  animation: spark-twinkle 1.6s cubic-bezier(.34,1.56,.64,1) 3;
+  filter: drop-shadow(0 0 4px rgba(109,93,252,.55));
+}
+.ai-spark.is-intro .ai-spark-ring {
+  border: 2px solid var(--ai-a);
+  animation: spark-ring 1.6s ease-out 3;
+}
+.ai-spark.is-intro .ai-spark-ring.r2 { border-color: var(--ai-c); animation-delay: .5s; }
+
+@keyframes spark-twinkle {
+  0%   { transform: scale(1) rotate(0); }
+  18%  { transform: scale(1.32) rotate(-14deg); }
+  36%  { transform: scale(.92) rotate(8deg); }
+  54%  { transform: scale(1.08) rotate(0); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes spark-ring {
+  0%   { transform: scale(.7); opacity: .9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* Tooltip/coachmark under the sparkle */
+.ai-tip {
+  position: absolute; top: calc(100% + 12px); right: -12px; width: 260px; z-index: 30;
+  background: #15161b; color: #e9eaee; border-radius: 10px; padding: 12px 14px 12px;
+  box-shadow: 0 12px 32px rgba(16,24,40,.22), 0 2px 6px rgba(16,24,40,.12);
+  font-size: 13px; line-height: 1.45;
+  transform-origin: calc(100% - 28px) 0;
+  animation: tip-in .45s cubic-bezier(.34,1.56,.64,1) both;
+}
+.ai-tip[hidden] { display: none; }
+.ai-tip.is-leaving { animation: tip-out .2s ease-in both; }
+.ai-tip-arrow { position: absolute; top: -6px; right: 22px; width: 12px; height: 12px; background: #15161b; transform: rotate(45deg); border-radius: 2px; }
+.ai-tip-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.ai-tip-head strong { color: #fff; font-weight: 600; }
+.ai-tip-badge {
+  font-size: 10.5px; font-weight: 600; letter-spacing: .02em; color: #fff;
+  padding: 1px 7px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--ai-a), var(--ai-c));
+}
+.ai-tip p { margin: 0 0 10px; color: #b9bcc6; }
+.ai-tip-actions { display: flex; align-items: center; gap: 6px; }
+.ai-tip .btn-sm { height: 26px; padding: 0 10px; border-radius: 6px; font-size: 12.5px; }
+.ai-tip .btn-primary { background: linear-gradient(90deg, var(--ai-a), var(--ai-b)); }
+.ai-tip .btn-link { color: #c7cad3; }
+.ai-tip .btn-link:hover { color: #fff; }
+
+@keyframes tip-in { from { opacity: 0; transform: translateY(-6px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes tip-out { to { opacity: 0; transform: translateY(-4px) scale(.96); } }
+
+/* Respect reduced motion: no pulsing/twinkle, tooltip just appears */
+@media (prefers-reduced-motion: reduce) {
+  .ai-spark.is-intro .ai-spark-icon,
+  .ai-spark.is-intro .ai-spark-ring,
+  .ai-tip, .ai-tip.is-leaving { animation: none !important; }
+  .ai-spark.is-intro .ai-spark-ring { opacity: 0; }
+  /* Gentle, motion-free cue instead: the halo fades in and out, nothing moves or scales */
+  .ai-spark.is-intro .ai-spark-btn { animation: spark-glow 1.8s ease-in-out 3 !important; }
+}
+@keyframes spark-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(109,93,252,0); }
+  50%      { box-shadow: 0 0 0 4px rgba(109,93,252,.35), 0 0 14px 2px rgba(109,93,252,.45); }
+}
+
+/* ───────── Ask-AI panel (stub) ───────── */
+.ai-panel {
+  position: fixed; top: 58px; right: 16px; width: 360px; z-index: 40;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(16,24,40,.16);
+  display: flex; flex-direction: column;
+  animation: tip-in .25s ease-out both;
+}
+.ai-panel[hidden] { display: none; }
+.ai-panel-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 10px 14px; border-bottom: 1px solid var(--line); }
+.ai-panel-title { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.ai-panel-title .ic { color: var(--ai-a); }
+.ai-panel-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.ai-panel-body .muted { margin: 0 0 2px; font-size: 12.5px; }
+.chip { border: 1px solid var(--line); background: #fafbfc; border-radius: 99px; padding: 6px 12px; font-size: 13px; color: var(--ink); text-align: left; }
+.chip:hover { border-color: #c9ccd4; background: #f3f4f7; }
+.ai-panel-input { display: flex; align-items: center; gap: 6px; margin: 4px 12px 12px; border: 1px solid var(--line); border-radius: 10px; padding: 4px 4px 4px 12px; }
+.ai-panel-input input { flex: 1; border: 0; outline: 0; font: inherit; }
+.ai-panel-input .icon-btn { color: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .ai-panel { animation: none; } }
+
+/* ═════════════════════════════════════════════════════════════
+   ONBOARDING (#/website, #/channel) + SAMPLE STORE
+   ═════════════════════════════════════════════════════════════ */
+.view[hidden] { display: none !important; }
+
+/* Home: sample-data hint under the trial banner */
+.sample-banner {
+  display: flex; align-items: center; gap: 12px; padding: 7px 20px;
+  background: #fff7e6; border-bottom: 1px solid #f5dfae; color: #7a4b00; font-size: 12.5px;
+}
+.sample-banner[hidden] { display: none; }
+.sample-banner > .ic { width: 15px; height: 15px; color: #b26b00; }
+.sample-banner p { margin: 0; flex: 1; }
+.sample-banner .btn-outline { height: 22px; font-size: 12px; border-color: #ecc77a; color: #7a4b00; background: #fffdf7; text-decoration: none; }
+
+.onb { min-height: 100vh; background: #eef0f3; display: flex; flex-direction: column; }
+.onb-top { height: 55px; display: flex; align-items: center; padding: 0 22px; position: relative; }
+.onb-brand { display: flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; font-size: 14.5px; text-decoration: none !important; }
+.onb-brand svg { width: 22px; height: 22px; }
+.onb-progress { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; }
+.onb-progress span { width: 26px; height: 3px; border-radius: 2px; background: #d6d8dd; transition: background .3s, width .3s; }
+.onb-progress span.done { background: #8fa0ea; }
+.onb-progress span.current { background: var(--blue); width: 37px; }
+.onb-top-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.onb-call { display: flex; align-items: center; gap: 5px; border: 0; background: none; font-size: 13px; font-weight: 500; color: var(--ink); }
+.onb-call .ic { width: 15px; height: 15px; }
+.onb-divider { width: 1px; height: 24px; background: var(--line); }
+
+.onb-card { flex: 1; margin: 0 12px 12px; background: #fff; border-radius: 10px; border: 1px solid #e6e8ec; position: relative; }
+.onb-step[hidden] { display: none; }
+.onb-back { position: absolute; top: 22px; left: 22px; display: flex; align-items: center; gap: 4px; color: var(--ink-2); font-size: 13.5px; text-decoration: none !important; }
+.onb-back .ic { width: 15px; height: 15px; }
+.onb-inner { max-width: 502px; margin: 0 auto; padding: 36px 0 40px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.onb-inner-wide { max-width: 952px; padding-top: 44px; }
+.onb-hero-icon { width: 54px; height: 54px; border-radius: 10px; background: #eceffb; border: 1px solid #dfe3f6; display: grid; place-items: center; color: var(--blue); margin: 0 0 30px; }
+.onb-hero-icon .ic { width: 22px; height: 22px; }
+.onb-title { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 12px; }
+.onb-sub { color: var(--ink-2); font-size: 13px; line-height: 1.5; margin: 0 0 30px; max-width: 360px; }
+.onb-inner-wide .onb-sub { max-width: none; margin-bottom: 30px; }
+
+.onb-form { width: 100%; text-align: left; display: flex; flex-direction: column; }
+.field-label { font-size: 13px; font-weight: 500; margin-bottom: 9px; display: flex; align-items: center; gap: 8px; }
+.sample-tag { font-size: 10.5px; font-weight: 600; color: #8a5300; background: #fff1d6; border: 1px solid #f3d28d; padding: 0 7px; border-radius: 99px; line-height: 17px; }
+.sample-tag[hidden] { display: none; }
+.field-wrap { position: relative; }
+.field { width: 100%; height: 33px; border: 1px solid #d5d8de; border-radius: 6px; padding: 0 10px; font: inherit; font-size: 13.5px; color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s, background .3s; }
+.field::placeholder { color: #81858e; }
+.field:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(36,80,229,.15); }
+.field-wrap.is-sample .field { background: #fffaf0; border-color: #ecc77a; }
+.field-wrap.is-filling .field { box-shadow: 0 0 0 3px rgba(236,199,122,.45); }
+
+.sample-note { display: flex; gap: 9px; margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #fff8e8; border: 1px solid #f3dca6; color: #6e4a07; font-size: 12.5px; line-height: 1.45; animation: tip-in .35s ease-out both; }
+.sample-note[hidden] { display: none; }
+.sample-note .ic { width: 16px; height: 16px; color: #b26b00; margin-top: 1px; }
+.sample-note p { margin: 0; }
+.sample-note strong { font-weight: 600; color: #563800; }
+.link-btn { border: 0; background: none; padding: 0; color: var(--blue); font-weight: 500; font-size: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+.link-muted { align-self: flex-start; border: 0; background: none; padding: 0; margin-top: 8px; color: var(--ink-2); font-size: 13px; }
+.link-muted:hover { color: var(--ink); text-decoration: underline; }
+.link-muted[hidden] { display: none; }
+.btn-block { width: 100%; justify-content: center; height: 35px; border-radius: 4px; margin-top: 32px; font-size: 13.5px; text-decoration: none !important; }
+.btn-primary:disabled { background: #8fa0ea; cursor: not-allowed; }
+
+.onb-alt { display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 13px; }
+.onb-alt a { color: var(--ink-2); }
+.onb-alt .dot { width: 4px; height: 4px; border-radius: 50%; background: #c9ccd2; }
+
+/* Channel step */
+.sample-chip { display: inline-flex; align-items: center; gap: 6px; margin: -14px 0 22px; padding: 4px 10px; border-radius: 99px; background: #fff8e8; border: 1px solid #f3dca6; color: #6e4a07; font-size: 12px; }
+.sample-chip[hidden] { display: none; }
+.sample-chip b { font-weight: 600; }
+.sample-chip a { margin-left: 4px; }
+
+.channels { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; text-align: left; }
+.channel { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 0; overflow: hidden; display: flex; flex-direction: column; text-align: left; color: var(--ink); transition: border-color .15s, box-shadow .15s; position: relative; }
+.channel::after { content: ""; position: absolute; top: 12px; right: 12px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 1px solid #d5d8de; }
+.channel.is-selected { border: 2px solid var(--blue); }
+.channel.is-selected::after { border: 5px solid var(--blue); width: 16px; height: 16px; top: 11px; right: 11px; }
+.channel:hover:not(.is-selected) { border-color: #b9c4ea; }
+.channel-art { height: 119px; display: grid; place-items: center; position: relative; }
+.art-wa { background: #d6f2da; }
+.art-ig { background: #f4d8e2; }
+.art-lc { background: #e2e7f8; }
+.brand-logo { width: 54px; height: 54px; }
+.credit-pill { position: absolute; top: 12px; left: 11px; background: #f1f3f1; border-radius: 99px; font-size: 11px; font-weight: 500; padding: 2px 9px; }
+.channel-body { padding: 16px 15px 22px; flex: 1; display: flex; flex-direction: column; }
+.channel-body h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+.channel-sub { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.4; min-height: 37px; }
+.pill-gray { align-self: flex-start; background: #eceef1; border-radius: 99px; font-size: 11px; font-weight: 500; padding: 2px 9px; margin-bottom: 6px; }
+.channel ul { list-style: none; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.channel li { display: flex; gap: 10px; font-size: 13px; line-height: 1.4; }
+.channel li .ic { width: 15px; height: 15px; margin-top: 2px; color: #1a8f3c; }
+.channel ul.ig .ic { color: #d6336c; }
+.channel ul.blue .ic { color: var(--blue); }
+.onb-foot { margin: 30px 0 0; font-size: 13px; color: var(--ink-2); max-width: 470px; line-height: 1.5; }
+.onb-foot strong { color: var(--ink); font-weight: 500; }
+.onb-connect { max-width: 502px; margin-top: 30px; }
+
+/* Modal */
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(120,124,132,.35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: fade-in .2s ease-out both; }
+.modal-backdrop[hidden] { display: none; }
+.modal { position: relative; width: 415px; background: #fff; border-radius: 10px; border: 1px solid #e3e5ea; box-shadow: 0 20px 48px rgba(16,24,40,.18); padding: 20px 22px 22px; animation: tip-in .25s ease-out both; }
+.modal h2 { font-size: 13.5px; font-weight: 500; margin: 0 0 6px; }
+.modal-sub { margin: 0 0 22px; color: var(--ink-2); font-size: 13px; line-height: 1.45; padding-right: 24px; }
+.modal-x { position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; }
+.opt-list { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.opt { width: 100%; display: flex; align-items: center; gap: 13px; padding: 14px 15px; border: 0; background: #fff; text-align: left; color: var(--ink); }
+.opt + .opt { border-top: 1px solid var(--line); }
+.opt:hover { background: #f7f8fb; }
+.opt-icon { width: 37px; height: 37px; border-radius: 7px; background: var(--blue); color: #fff; display: grid; place-items: center; flex: none; }
+.opt-icon .ic { width: 17px; height: 17px; }
+.opt-text { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.opt-title { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 7px; }
+.opt-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
+.opt-arrow { width: 15px; height: 15px; color: var(--blue); }
+.opt-new { background: #f5f7ff; }
+.opt-new:hover { background: #edf1ff; }
+.opt-badge { font-size: 10px; font-weight: 600; color: var(--blue); background: #e2e8ff; border-radius: 99px; padding: 1px 7px; }
+
+@keyframes fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop, .modal, .sample-note { animation: none; }
+}
+@media (max-width: 900px) { .channels { grid-template-columns: 1fr 1fr; } }
+
+</style>
+</head>
+<body>
+  <!-- Shared icon sprite (Lucide-style strokes) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+      <symbol id="i-analytics" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 17v-4"/><path d="M12 17V8"/><path d="M16 17v-6"/></symbol>
+      <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+      <symbol id="i-template" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h1.5v3H8z"/><path d="M13 8h1.5v3H13z"/></symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+      <symbol id="i-workflow" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M10.4 7.6 6.6 16.4"/><path d="m13.6 7.6 3.8 8.8"/></symbol>
+      <symbol id="i-comment-dm" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="m10 12 2 2 4-4"/></symbol>
+      <symbol id="i-contacts" viewBox="0 0 24 24"><path d="M16 2v2"/><path d="M8 2v2"/><rect x="3" y="4" width="18" height="18" rx="2"/><circle cx="12" cy="11" r="3"/><path d="M7 19a5 5 0 0 1 10 0"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+      <symbol id="i-switch" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+      <symbol id="i-updown" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/></symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+      <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="m11 7-5 14"/><path d="m13 7 5 14"/><path d="M8 15h8"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+      <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
+      <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m4 4 7.07 17 2.51-7.39L21 11.07z"/></symbol>
+      <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ═══════ VIEW: Home (#/ or no hash) ═══════ -->
+  <div class="app view" id="viewHome" data-route="home">
+    <!-- ───────────── Sidebar ───────────── -->
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M9.5 13a2.5 2.5 0 0 0 5 0"/></svg>
+        </span>
+        <span class="brand-name">Spur</span>
+      </a>
+
+      <nav class="nav">
+        <a class="nav-item active" href="#"><svg class="ic"><use href="#i-home"/></svg>Home</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-inbox"/></svg>Inbox</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-analytics"/></svg>Analytics</a>
+
+        <div class="nav-label">Engage</div>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-megaphone"/></svg>Broadcasts</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-template"/></svg>Message Templates</a>
+
+        <div class="nav-label">Automate</div>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-bot"/></svg>AI Agents</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-workflow"/></svg>Workflows</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-comment-dm"/></svg>Comment to DM</a>
+
+        <div class="nav-label">Audience</div>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-contacts"/></svg>Contacts</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-filter"/></svg>Segments &amp; Tags</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-bag"/></svg>Orders</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-receipt"/></svg>Payments</a>
+      </nav>
+
+      <div class="nav nav-bottom">
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-switch"/></svg>Switch to legacy</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-settings"/></svg>Settings</a>
+      </div>
+    </aside>
+
+    <!-- ───────────── Main ───────────── -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" aria-label="Collapse sidebar"><svg class="ic"><use href="#i-panel"/></svg></button>
+
+        <label class="search">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input type="text" placeholder="Search pages, actions and settings ..." />
+          <span class="kbd">⌘</span><span class="kbd">K</span>
+        </label>
+
+        <div class="topbar-right">
+          <button class="icon-btn" aria-label="Help"><svg class="ic"><use href="#i-help"/></svg></button>
+
+          <!-- ★ The AI sparkle. First-visit animation lives in ai-spark.js / styles.css (".ai-spark") -->
+          <div class="ai-spark" id="aiSpark">
+            <button class="icon-btn ai-spark-btn" id="aiSparkBtn" aria-label="Ask Spur AI" aria-haspopup="dialog" aria-expanded="false">
+              <span class="ai-spark-ring" aria-hidden="true"></span>
+              <span class="ai-spark-ring r2" aria-hidden="true"></span>
+              <svg class="ic ai-spark-icon"><use href="#i-sparkles"/></svg>
+            </button>
+
+            <div class="ai-tip" id="aiTip" role="status" hidden>
+              <span class="ai-tip-arrow" aria-hidden="true"></span>
+              <div class="ai-tip-head">
+                <span class="ai-tip-badge">New</span>
+                <strong>Meet Spur AI</strong>
+              </div>
+              <p>Ask anything about your store, customers or campaigns. It's always here, up top.</p>
+              <div class="ai-tip-actions">
+                <button class="btn btn-primary btn-sm" id="aiTipTry">Ask AI</button>
+                <button class="btn-link btn-sm" id="aiTipDismiss">Got it</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="account">
+            <span class="avatar">P</span>
+            <span class="account-text">
+              <span class="account-name">Piyush Vaish</span>
+              <span class="account-sub">Rememo · Free</span>
+            </span>
+            <svg class="ic ic-sm"><use href="#i-updown"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="trial-banner">
+        <svg class="ic"><use href="#i-plug"/></svg>
+        <p><a href="#">Your trial hasn't started.</a> Connect a channel to start your 14-day trial and begin receiving messages.</p>
+        <button class="btn btn-primary btn-sm"><svg class="ic ic-sm"><use href="#i-plug"/></svg>Connect a channel</button>
+      </div>
+
+      <!-- Shown only when the user picked "Use a sample store" during onboarding (onboarding.js) -->
+      <div class="sample-banner" id="sampleBanner" hidden>
+        <svg class="ic"><use href="#i-store"/></svg>
+        <p><strong>You're on sample data.</strong> Spur is using a sample store, so the numbers and products here aren't yours.</p>
+        <a class="btn btn-outline btn-sm" href="#/website?own=1">Add your website</a>
+      </div>
+
+      <main class="content">
+        <h1 id="greeting">Good evening, Piyush</h1>
+        <p class="sub">Here's how Rememo is doing · last 30 days</p>
+
+        <h2 class="needs"><strong>1 thing needs you</strong> <span>· 1 more to look at</span></h2>
+
+        <div class="alerts">
+          <section class="alert alert-red">
+            <span class="alert-icon"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5"/></svg></span>
+            <div class="alert-body">
+              <p><strong>Spur is in view-only mode.</strong> Without a plan, automations, AI replies and broadcasts are off and new messages are not received.</p>
+              <div class="alert-actions"><button class="btn btn-danger">Choose a plan</button></div>
+            </div>
+          </section>
+
+          <section class="alert alert-blue">
+            <span class="alert-icon"><svg class="ic"><use href="#i-rocket"/></svg></span>
+            <div class="alert-body">
+              <p><strong>Connect WhatsApp to get more out of Spur.</strong> Recover abandoned carts and confirm orders automatically. Most stores see their first recovered cart within a day.</p>
+              <div class="alert-actions">
+                <button class="btn btn-primary">Connect WhatsApp</button>
+                <button class="btn-link">Later</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="section-head">
+          <h3>Results</h3>
+          <button class="btn btn-outline"><svg class="ic"><use href="#i-calendar"/></svg>Last 30 days</button>
+        </div>
+
+        <section class="card results">
+          <div class="results-left">
+            <div class="big-num">0</div>
+            <p class="muted">Conversations, vs the 30 days before.</p>
+            <p class="muted"><a href="#">Connect your store</a> to see the sales these bring in.</p>
+          </div>
+          <div class="results-chart">
+            <div class="flatline"></div>
+            <div class="chart-axis"><span id="dFrom">Thu, Nov 5</span><span id="dTo">Fri, Dec 4</span></div>
+          </div>
+        </section>
+
+        <div class="section-head"><h3>Running now</h3></div>
+
+        <section class="card running">
+          <div class="running-label"><svg class="ic ic-sm"><use href="#i-inbox"/></svg>Inbox</div>
+          <div class="big-num">0</div>
+          <p class="muted">Open conversations right now.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Small Ask-AI panel the sparkle opens (stub for the replica) -->
+  <div class="ai-panel" id="aiPanel" role="dialog" aria-label="Ask Spur AI" hidden>
+    <div class="ai-panel-head">
+      <span class="ai-panel-title"><svg class="ic"><use href="#i-sparkles"/></svg>Ask Spur AI</span>
+      <button class="icon-btn" id="aiPanelClose" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="ai-panel-body">
+      <p class="muted">Try asking:</p>
+      <button class="chip">How many carts were abandoned this week?</button>
+      <button class="chip">Draft a broadcast for my Diwali sale</button>
+      <button class="chip">Why is Spur in view-only mode?</button>
+    </div>
+    <label class="ai-panel-input">
+      <input type="text" placeholder="Ask anything about your store…" />
+      <button class="icon-btn" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+    </label>
+  </div>
+
+  <!-- ═══════ VIEW: Onboarding (#/website, #/channel) ═══════ -->
+  <div class="onb view" id="viewOnboarding" data-route="onboarding" hidden>
+    <header class="onb-top">
+      <a class="onb-brand" href="#/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M9.5 13a2.5 2.5 0 0 0 5 0"/></svg>
+        <span>Spur</span>
+      </a>
+      <div class="onb-progress" id="onbProgress" aria-label="Setup progress">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="onb-top-right">
+        <button class="onb-call"><svg class="ic"><use href="#i-calendar"/></svg>Book a call</button>
+        <button class="icon-btn" aria-label="Help"><svg class="ic"><use href="#i-help"/></svg></button>
+        <span class="onb-divider"></span>
+        <button class="account">
+          <span class="avatar">P</span>
+          <span class="account-text">
+            <span class="account-name">Piyush Vaish</span>
+            <span class="account-sub">Rememo · Free</span>
+          </span>
+          <svg class="ic ic-sm"><use href="#i-updown"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="onb-card">
+      <!-- ── Step 3 of 5: website ── -->
+      <section class="onb-step" data-step="website" hidden>
+        <a class="onb-back" href="#/"><svg class="ic"><use href="#i-chev-left"/></svg>Back</a>
+        <div class="onb-inner">
+          <span class="onb-hero-icon"><svg class="ic"><use href="#i-globe"/></svg></span>
+          <h1 class="onb-title">What's your website?</h1>
+          <p class="onb-sub">Your AI agent learns your products, prices and policies from it. If it's a Shopify store, we'll connect that too.</p>
+
+          <form class="onb-form" id="websiteForm" novalidate>
+            <label class="field-label" for="websiteInput">Website
+              <span class="sample-tag" id="sampleTag" hidden>Sample</span>
+            </label>
+            <div class="field-wrap" id="websiteWrap">
+              <input id="websiteInput" class="field" type="text" placeholder="yourbrand.com" autocomplete="url" />
+            </div>
+
+            <!-- Inline notice: shown after "Use a sample store" -->
+            <div class="sample-note" id="sampleNote" role="status" hidden>
+              <svg class="ic"><use href="#i-info"/></svg>
+              <p><strong>We filled in a sample store so you can try Spur.</strong> Your AI agent will learn from demo products and policies. Replace it with your own site any time.
+                <button type="button" class="link-btn" id="useOwnSite">Use my own website</button>
+              </p>
+            </div>
+
+            <button type="button" class="link-muted" id="noWebsiteBtn">I don't have a website</button>
+
+            <button type="submit" class="btn btn-primary btn-block" id="websiteContinue" disabled>Continue</button>
+          </form>
+
+          <div class="onb-alt">
+            <a href="#">I'm on Shopify</a><span class="dot"></span><a href="#/">Do this later</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Step 4 of 5: channel ── -->
+      <section class="onb-step" data-step="channel" hidden>
+        <a class="onb-back" href="#/website"><svg class="ic"><use href="#i-chev-left"/></svg>Back</a>
+        <div class="onb-inner onb-inner-wide">
+          <h1 class="onb-title">Where do customers message you?</h1>
+          <p class="onb-sub">Pick one to start. Add the others any time.</p>
+
+          <div class="sample-chip" id="sampleChip" hidden>
+            <svg class="ic ic-sm"><use href="#i-store"/></svg>
+            Setting up with the sample store <b id="sampleChipDomain"></b>
+            <a href="#/website?own=1">Use my own website</a>
+          </div>
+
+          <div class="channels" role="radiogroup" aria-label="Channel">
+            <button class="channel is-selected" role="radio" aria-checked="true" data-channel="WhatsApp">
+              <div class="channel-art art-wa">
+                <span class="credit-pill">₹100 free credits</span>
+                <svg viewBox="0 0 48 48" class="brand-logo"><path fill="none" stroke="#25D366" stroke-width="4" d="M24 5a19 19 0 0 0-16.4 28.6L5 43l9.7-2.5A19 19 0 1 0 24 5z"/><path fill="#25D366" d="M17.3 14.6c.5 0 1 0 1.3.8l1.8 4.3c.2.4.1.9-.2 1.3l-1.3 1.5c-.3.3-.3.7-.1 1 1.6 2.8 3.9 4.9 6.8 6.3.4.2.8.1 1-.2l1.6-1.9c.3-.4.8-.5 1.2-.3l4.2 2c.5.2.7.7.7 1.2-.1 2.3-2.2 4.2-4.6 4.2-6.8-.4-14-7.4-14.2-14.3 0-2.6 1.9-5.9 1.8-5.9z"/></svg>
+              </div>
+              <div class="channel-body">
+                <h3>WhatsApp</h3>
+                <p class="channel-sub">Where most customers already are</p>
+                <ul>
+                  <li><svg class="ic"><use href="#i-megaphone"/></svg>Broadcast offers and launches</li>
+                  <li><svg class="ic"><use href="#i-cart"/></svg>Recover abandoned carts</li>
+                  <li><svg class="ic"><use href="#i-truck"/></svg>Send order and shipping updates</li>
+                </ul>
+              </div>
+            </button>
+
+            <button class="channel" role="radio" aria-checked="false" data-channel="Instagram">
+              <div class="channel-art art-ig">
+                <svg viewBox="0 0 48 48" class="brand-logo"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#962FBF"/></linearGradient></defs><rect x="5" y="5" width="38" height="38" rx="11" fill="none" stroke="url(#igg)" stroke-width="4.5"/><circle cx="24" cy="24" r="8.5" fill="none" stroke="url(#igg)" stroke-width="4.5"/><circle cx="34.5" cy="13.5" r="2.6" fill="#B7339C"/></svg>
+              </div>
+              <div class="channel-body">
+                <h3>Instagram</h3>
+                <span class="pill-gray">Unlimited comment to DM</span>
+                <p class="channel-sub">Turn followers into buyers</p>
+                <ul class="ig">
+                  <li><svg class="ic"><use href="#i-msg"/></svg>Auto-DM everyone who comments</li>
+                  <li><svg class="ic"><use href="#i-inbox"/></svg>Reply to every DM from one inbox</li>
+                  <li><svg class="ic"><use href="#i-bag"/></svg>Share products right in the chat</li>
+                </ul>
+              </div>
+            </button>
+
+            <button class="channel" role="radio" aria-checked="false" data-channel="Live chat">
+              <div class="channel-art art-lc">
+                <svg viewBox="0 0 48 48" class="brand-logo"><circle cx="24" cy="24" r="21" fill="#2450e5"/><path fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" d="M24 13.5a10.5 10.5 0 0 0-9.1 15.7L13.5 34.5l5.3-1.4A10.5 10.5 0 1 0 24 13.5z"/><circle cx="19.5" cy="24" r="1.6" fill="#fff"/><circle cx="24" cy="24" r="1.6" fill="#fff"/><circle cx="28.5" cy="24" r="1.6" fill="#fff"/></svg>
+              </div>
+              <div class="channel-body">
+                <h3>Live chat</h3>
+                <p class="channel-sub">A chat widget for your website</p>
+                <ul class="blue">
+                  <li><svg class="ic"><use href="#i-pointer"/></svg>Answer shoppers while they browse</li>
+                  <li><svg class="ic"><use href="#i-bot"/></svg>Let AI handle common questions</li>
+                  <li><svg class="ic"><use href="#i-inbox"/></svg>Every chat lands in one inbox</li>
+                </ul>
+              </div>
+            </button>
+
+            <button class="channel" role="radio" aria-checked="false" data-channel="Messenger">
+              <div class="channel-art art-lc">
+                <svg viewBox="0 0 48 48" class="brand-logo"><circle cx="24" cy="24" r="21" fill="#1877F2"/><path fill="#fff" d="M26.6 45V30.4h4.6l.8-5.6h-5.4v-3.5c0-1.6.5-2.7 2.8-2.7h2.8v-5c-.5-.1-2.2-.2-4.1-.2-4.1 0-6.8 2.5-6.8 7v4.4h-4.6v5.6h4.6V45z"/></svg>
+              </div>
+              <div class="channel-body">
+                <h3>Messenger</h3>
+                <p class="channel-sub">Chats from your Facebook Page</p>
+                <ul class="blue">
+                  <li><svg class="ic"><use href="#i-msg"/></svg>Reply to every Page message</li>
+                  <li><svg class="ic"><use href="#i-template"/></svg>Auto-reply to post comments</li>
+                  <li><svg class="ic"><use href="#i-headset"/></svg>Hand off to your team anytime</li>
+                </ul>
+              </div>
+            </button>
+          </div>
+
+          <p class="onb-foot"><strong>Your 14-day trial starts when you connect.</strong> Your agent is already set up, and AI replies turn on with the first channel.</p>
+          <a class="btn btn-primary btn-block onb-connect" id="channelConnect" href="#/">Connect WhatsApp</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ── "No website yet?" modal ── -->
+    <div class="modal-backdrop" id="noSiteModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="noSiteTitle">
+        <button class="icon-btn modal-x" id="noSiteClose" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+        <h2 id="noSiteTitle">No website yet?</h2>
+        <p class="modal-sub">Spur needs a website or a Shopify store to set up your account. Until then, you can:</p>
+        <div class="opt-list">
+          <!-- NEW option -->
+          <button class="opt opt-new" id="useSampleStore">
+            <span class="opt-icon"><svg class="ic"><use href="#i-store"/></svg></span>
+            <span class="opt-text">
+              <span class="opt-title">Use a sample store <span class="opt-badge">Recommended</span></span>
+              <span class="opt-desc">Set up your own account with demo products. Swap in your site later.</span>
+            </span>
+            <svg class="ic opt-arrow"><use href="#i-chev-right"/></svg>
+          </button>
+          <button class="opt">
+            <span class="opt-icon"><svg class="ic"><use href="#i-compass"/></svg></span>
+            <span class="opt-text">
+              <span class="opt-title">Explore Spur without an account</span>
+              <span class="opt-desc">Look around a ready-made demo account.</span>
+            </span>
+            <svg class="ic opt-arrow"><use href="#i-chev-right"/></svg>
+          </button>
+          <button class="opt">
+            <span class="opt-icon"><svg class="ic"><use href="#i-calendar"/></svg></span>
+            <span class="opt-text">
+              <span class="opt-title">Book a demo call with our team</span>
+              <span class="opt-desc">We'll help you get set up.</span>
+            </span>
+            <svg class="ic opt-arrow"><use href="#i-arrow-ur"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // Standalone demo: every fresh open starts at the website step with no sample data.
+    if (!location.hash || location.hash === '#' || location.hash === '#/') {
+      try { localStorage.removeItem('spur.sampleMode'); localStorage.removeItem('spur.website'); } catch (e) {}
+      history.replaceState(null, '', location.pathname + location.search + '#/website');
+    }
+  </script>
+  <script>
+// Small page niceties: time-based greeting and real 30-day chart dates.
+(function () {
+  var h = new Date().getHours();
+  var part = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
+  document.getElementById('greeting').textContent = 'Good ' + part + ', Piyush';
+
+  var fmt = function (d) {
+    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  };
+  var to = new Date();
+  var from = new Date(to); from.setDate(to.getDate() - 29);
+  document.getElementById('dFrom').textContent = fmt(from);
+  document.getElementById('dTo').textContent = fmt(to);
+})();
+
+  </script>
+  <script>
+/**
+ * Onboarding + "Use a sample store"
+ * ---------------------------------------------------------------
+ * One index.html, three views picked by the URL hash:
+ *   #/          → Home dashboard (default)
+ *   #/website   → Step 3 of 5, "What's your website?"
+ *   #/channel   → Step 4 of 5, "Where do customers message you?"
+ *
+ * New idea: in the "No website yet?" modal, "Use a sample store" fills the
+ * Website field with a demo domain, tells the user it did that, and lets
+ * them carry on with onboarding. Sample mode is remembered in localStorage
+ * so Home can show a "You're on sample data" hint until a real site is added.
+ */
+(function () {
+  var SAMPLE_DOMAIN = 'sample-store.example';   // .example is reserved, never a real site
+  var KEY_SAMPLE = 'spur.sampleMode';
+  var KEY_SITE = 'spur.website';
+
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var viewHome = $('viewHome');
+  var viewOnb = $('viewOnboarding');
+  var steps = { website: 3, channel: 4 };
+
+  var input = $('websiteInput'), wrap = $('websiteWrap'), cont = $('websiteContinue');
+  var tag = $('sampleTag'), note = $('sampleNote'), noSiteBtn = $('noWebsiteBtn');
+  var modal = $('noSiteModal');
+
+  /* ───── Router ───── */
+  function route() {
+    var raw = location.hash.replace(/^#\/?/, '');
+    var parts = raw.split('?');
+    var name = parts[0];
+    var query = new URLSearchParams(parts[1] || '');
+
+    if (steps[name]) {
+      viewHome.hidden = true;
+      viewOnb.hidden = false;
+      document.title = 'Set up · Spur';
+      document.querySelectorAll('.onb-step').forEach(function (s) { s.hidden = s.dataset.step !== name; });
+      var bars = document.querySelectorAll('#onbProgress span');
+      bars.forEach(function (b, i) {
+        b.className = i + 1 < steps[name] ? 'done' : i + 1 === steps[name] ? 'current' : '';
+      });
+      if (name === 'website') {
+        if (query.get('own') === '1') { clearSample(); input.focus(); }
+        else syncWebsiteStep();
+      }
+      if (name === 'channel') syncChannelStep();
+    } else {
+      closeModal();
+      viewOnb.hidden = true;
+      viewHome.hidden = false;
+      document.title = 'Home · Spur';
+      $('sampleBanner').hidden = get(KEY_SAMPLE) !== '1';
+    }
+    window.scrollTo(0, 0);
+    document.dispatchEvent(new CustomEvent('spur:route', { detail: { name: steps[name] ? name : 'home' } }));
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ───── Website step ───── */
+  function updateContinue() {
+    cont.disabled = input.value.trim().length < 3;
+  }
+  function showSampleUI(on) {
+    tag.hidden = !on;
+    note.hidden = !on;
+    noSiteBtn.hidden = on;
+    wrap.classList.toggle('is-sample', on);
+    cont.textContent = on ? 'Continue with sample store' : 'Continue';
+  }
+  function syncWebsiteStep() {
+    var sample = get(KEY_SAMPLE) === '1';
+    input.value = get(KEY_SITE) || '';
+    showSampleUI(sample);
+    updateContinue();
+  }
+  function clearSample() {
+    del(KEY_SAMPLE); del(KEY_SITE);
+    input.value = '';
+    showSampleUI(false);
+    updateContinue();
+  }
+
+  // Typing a real site switches sample mode off.
+  input.addEventListener('input', function () {
+    if (get(KEY_SAMPLE) === '1') { del(KEY_SAMPLE); showSampleUI(false); }
+    updateContinue();
+  });
+
+  $('websiteForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (cont.disabled) return;
+    set(KEY_SITE, input.value.trim());
+    location.hash = '#/channel';
+  });
+
+  $('useOwnSite').addEventListener('click', function () { clearSample(); input.focus(); });
+
+  /* ───── "No website yet?" modal ───── */
+  function openModal() { modal.hidden = false; $('useSampleStore').focus(); }
+  function closeModal() { modal.hidden = true; }
+  noSiteBtn.addEventListener('click', openModal);
+  $('noSiteClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  // The new option: fill a sample store and tell the user we did it.
+  $('useSampleStore').addEventListener('click', function () {
+    closeModal();
+    set(KEY_SAMPLE, '1');
+    set(KEY_SITE, SAMPLE_DOMAIN);
+    showSampleUI(true);
+
+    if (reduceMotion) { input.value = SAMPLE_DOMAIN; updateContinue(); cont.focus(); return; }
+
+    // Type the domain in so the user sees the field being filled for them.
+    input.value = '';
+    wrap.classList.add('is-filling');
+    var i = 0;
+    (function type() {
+      input.value = SAMPLE_DOMAIN.slice(0, ++i);
+      if (i < SAMPLE_DOMAIN.length) setTimeout(type, 28);
+      else { wrap.classList.remove('is-filling'); updateContinue(); cont.focus(); }
+    })();
+  });
+
+  /* ───── Channel step ───── */
+  function syncChannelStep() {
+    var sample = get(KEY_SAMPLE) === '1';
+    $('sampleChip').hidden = !sample;
+    $('sampleChipDomain').textContent = get(KEY_SITE) || SAMPLE_DOMAIN;
+  }
+  document.querySelectorAll('.channel').forEach(function (card) {
+    card.addEventListener('click', function () {
+      document.querySelectorAll('.channel').forEach(function (c) {
+        c.classList.toggle('is-selected', c === card);
+        c.setAttribute('aria-checked', c === card ? 'true' : 'false');
+      });
+      $('channelConnect').textContent = 'Connect ' + card.dataset.channel;
+    });
+  });
+
+  route();
+})();
+
+  </script>
+</body>
+</html>

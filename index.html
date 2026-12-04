@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home · Spur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Shared icon sprite (Lucide-style strokes) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+      <symbol id="i-analytics" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 17v-4"/><path d="M12 17V8"/><path d="M16 17v-6"/></symbol>
+      <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+      <symbol id="i-template" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h1.5v3H8z"/><path d="M13 8h1.5v3H13z"/></symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+      <symbol id="i-workflow" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M10.4 7.6 6.6 16.4"/><path d="m13.6 7.6 3.8 8.8"/></symbol>
+      <symbol id="i-comment-dm" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="m10 12 2 2 4-4"/></symbol>
+      <symbol id="i-contacts" viewBox="0 0 24 24"><path d="M16 2v2"/><path d="M8 2v2"/><rect x="3" y="4" width="18" height="18" rx="2"/><circle cx="12" cy="11" r="3"/><path d="M7 19a5 5 0 0 1 10 0"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+      <symbol id="i-switch" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+      <symbol id="i-updown" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/></symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+      <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="m11 7-5 14"/><path d="m13 7 5 14"/><path d="M8 15h8"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+      <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
+      <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m4 4 7.07 17 2.51-7.39L21 11.07z"/></symbol>
+      <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ═══════ VIEW: Home (#/ or no hash) ═══════ -->
+  <div class="app view" id="viewHome" data-route="home">
+    <!-- ───────────── Sidebar ───────────── -->
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M9.5 13a2.5 2.5 0 0 0 5 0"/></svg>
+        </span>
+        <span class="brand-name">Spur</span>
+      </a>
+
+      <nav class="nav">
+        <a class="nav-item active" href="#"><svg class="ic"><use href="#i-home"/></svg>Home</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-inbox"/></svg>Inbox</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-analytics"/></svg>Analytics</a>
+
+        <div class="nav-label">Engage</div>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-megaphone"/></svg>Broadcasts</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-template"/></svg>Message Templates</a>
+
+        <div class="nav-label">Automate</div>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-bot"/></svg>AI Agents</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-workflow"/></svg>Workflows</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-comment-dm"/></svg>Comment to DM</a>
+
+        <div class="nav-label">Audience</div>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-contacts"/></svg>Contacts</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-filter"/></svg>Segments &amp; Tags</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-bag"/></svg>Orders</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-receipt"/></svg>Payments</a>
+      </nav>
+
+      <div class="nav nav-bottom">
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-switch"/></svg>Switch to legacy</a>
+        <a class="nav-item" href="#"><svg class="ic"><use href="#i-settings"/></svg>Settings</a>
+      </div>
+    </aside>
+
+    <!-- ───────────── Main ───────────── -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" aria-label="Collapse sidebar"><svg class="ic"><use href="#i-panel"/></svg></button>
+
+        <label class="search">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input type="text" placeholder="Search pages, actions and settings ..." />
+          <span class="kbd">⌘</span><span class="kbd">K</span>
+        </label>
+
+        <div class="topbar-right">
+          <button class="icon-btn" aria-label="Help"><svg class="ic"><use href="#i-help"/></svg></button>
+
+          <!-- ★ The AI sparkle. First-visit animation lives in ai-spark.js / styles.css (".ai-spark") -->
+          <div class="ai-spark" id="aiSpark">
+            <button class="icon-btn ai-spark-btn" id="aiSparkBtn" aria-label="Ask Spur AI" aria-haspopup="dialog" aria-expanded="false">
+              <span class="ai-spark-ring" aria-hidden="true"></span>
+              <span class="ai-spark-ring r2" aria-hidden="true"></span>
+              <svg class="ic ai-spark-icon"><use href="#i-sparkles"/></svg>
+            </button>
+
+            <div class="ai-tip" id="aiTip" role="status" hidden>
+              <span class="ai-tip-arrow" aria-hidden="true"></span>
+              <div class="ai-tip-head">
+                <span class="ai-tip-badge">New</span>
+                <strong>Meet Spur AI</strong>
+              </div>
+              <p>Ask anything about your store, customers or campaigns. It's always here, up top.</p>
+              <div class="ai-tip-actions">
+                <button class="btn btn-primary btn-sm" id="aiTipTry">Ask AI</button>
+                <button class="btn-link btn-sm" id="aiTipDismiss">Got it</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="account">
+            <span class="avatar">P</span>
+            <span class="account-text">
+              <span class="account-name">Piyush Vaish</span>
+              <span class="account-sub">Rememo · Free</span>
+            </span>
+            <svg class="ic ic-sm"><use href="#i-updown"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="trial-banner">
+        <svg class="ic"><use href="#i-plug"/></svg>
+        <p><a href="#">Your trial hasn't started.</a> Connect a channel to start your 14-day trial and begin receiving messages.</p>
+        <button class="btn btn-primary btn-sm"><svg class="ic ic-sm"><use href="#i-plug"/></svg>Connect a channel</button>
+      </div>
+
+      <!-- Shown only when the user picked "Use a sample store" during onboarding (onboarding.js) -->
+      <div class="sample-banner" id="sampleBanner" hidden>
+        <svg class="ic"><use href="#i-store"/></svg>
+        <p><strong>You're on sample data.</strong> Spur is using a sample store, so the numbers and products here aren't yours.</p>
+        <a class="btn btn-outline btn-sm" href="#/website?own=1">Add your website</a>
+      </div>
+
+      <main class="content">
+        <h1 id="greeting">Good evening, Piyush</h1>
+        <p class="sub">Here's how Rememo is doing · last 30 days</p>
+
+        <h2 class="needs"><strong>1 thing needs you</strong> <span>· 1 more to look at</span></h2>
+
+        <div class="alerts">
+          <section class="alert alert-red">
+            <span class="alert-icon"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5"/></svg></span>
+            <div class="alert-body">
+              <p><strong>Spur is in view-only mode.</strong> Without a plan, automations, AI replies and broadcasts are off and new messages are not received.</p>
+              <div class="alert-actions"><button class="btn btn-danger">Choose a plan</button></div>
+            </div>
+          </section>
+
+          <section class="alert alert-blue">
+            <span class="alert-icon"><svg class="ic"><use href="#i-rocket"/></svg></span>
+            <div class="alert-body">
+              <p><strong>Connect WhatsApp to get more out of Spur.</strong> Recover abandoned carts and confirm orders automatically. Most stores see their first recovered cart within a day.</p>
+              <div class="alert-actions">
+                <button class="btn btn-primary">Connect WhatsApp</button>
+                <button class="btn-link">Later</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="section-head">
+          <h3>Results</h3>
+          <button class="btn btn-outline"><svg class="ic"><use href="#i-calendar"/></svg>Last 30 days</button>
+        </div>
+
+        <section class="card results">
+          <div class="results-left">
+            <div class="big-num">0</div>
+            <p class="muted">Conversations, vs the 30 days before.</p>
+            <p class="muted"><a href="#">Connect your store</a> to see the sales these bring in.</p>
+          </div>
+          <div class="results-chart">
+            <div class="flatline"></div>
+            <div class="chart-axis"><span id="dFrom">Thu, Nov 5</span><span id="dTo">Fri, Dec 4</span></div>
+          </div>
+        </section>
+
+        <div class="section-head"><h3>Running now</h3></div>
+
+        <section class="card running">
+          <div class="running-label"><svg class="ic ic-sm"><use href="#i-inbox"/></svg>Inbox</div>
+          <div class="big-num">0</div>
+          <p class="muted">Open conversations right now.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Small Ask-AI panel the sparkle opens (stub for the replica) -->
+  <div class="ai-panel" id="aiPanel" role="dialog" aria-label="Ask Spur AI" hidden>
+    <div class="ai-panel-head">
+      <span class="ai-panel-title"><svg class="ic"><use href="#i-sparkles"/></svg>Ask Spur AI</span>
+      <button class="icon-btn" id="aiPanelClose" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="ai-panel-body">
+      <p class="muted">Try asking:</p>
+      <button class="chip">How many carts were abandoned this week?</button>
+      <button class="chip">Draft a broadcast for my Diwali sale</button>
+      <button class="chip">Why is Spur in view-only mode?</button>
+    </div>
+    <label class="ai-panel-input">
+      <input type="text" placeholder="Ask anything about your store…" />
+      <button class="icon-btn" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+    </label>
+  </div>
+
+  <!-- ═══════ VIEW: Onboarding (#/website, #/channel) ═══════ -->
+  <div class="onb view" id="viewOnboarding" data-route="onboarding" hidden>
+    <header class="onb-top">
+      <a class="onb-brand" href="#/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M9.5 13a2.5 2.5 0 0 0 5 0"/></svg>
+        <span>Spur</span>
+      </a>
+      <div class="onb-progress" id="onbProgress" aria-label="Setup progress">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="onb-top-right">
+        <button class="onb-call"><svg class="ic"><use href="#i-calendar"/></svg>Book a call</button>
+        <button class="icon-btn" aria-label="Help"><svg class="ic"><use href="#i-help"/></svg></button>
+        <span class="onb-divider"></span>
+        <button class="account">
+          <span class="avatar">P</span>
+          <span class="account-text">
+            <span class="account-name">Piyush Vaish</span>
+            <span class="account-sub">Rememo · Free</span>
+          </span>
+          <svg class="ic ic-sm"><use href="#i-updown"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="onb-card">
+      <!-- ── Step 3 of 5: website ── -->
+      <section class="onb-step" data-step="website" hidden>
+        <a class="onb-back" href="#/"><svg class="ic"><use href="#i-chev-left"/></svg>Back</a>
+        <div class="onb-inner">
+          <span class="onb-hero-icon"><svg class="ic"><use href="#i-globe"/></svg></span>
+          <h1 class="onb-title">What's your website?</h1>
+          <p class="onb-sub">Your AI agent learns your products, prices and policies from it. If it's a Shopify store, we'll connect that too.</p>
+
+          <form class="onb-form" id="websiteForm" novalidate>
+            <label class="field-label" for="websiteInput">Website
+              <span class="sample-tag" id="sampleTag" hidden>Sample</span>
+            </label>
+            <div class="field-wrap" id="websiteWrap">
+              <input id="websiteInput" class="field" type="text" placeholder="yourbrand.com" autocomplete="url" />
+            </div>
+
+            <!-- Inline notice: shown after "Use a sample store" -->
+            <div class="sample-note" id="sampleNote" role="status" hidden>
+              <svg class="ic"><use href="#i-info"/></svg>
+              <p><strong>We filled in a sample store so you can try Spur.</strong> Your AI agent will learn from demo products and policies. Replace it with your own site any time.
+                <button type="button" class="link-btn" id="useOwnSite">Use my own website</button>
+              </p>
+            </div>
+
+            <button type="button" class="link-muted" id="noWebsiteBtn">I don't have a website</button>
+
+            <button type="submit" class="btn btn-primary btn-block" id="websiteContinue" disabled>Continue</button>
+          </form>
+
+          <div class="onb-alt">
+            <a href="#">I'm on Shopify</a><span class="dot"></span><a href="#/">Do this later</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Step 4 of 5: channel ── -->
+      <section class="onb-step" data-step="channel" hidden>
+        <a class="onb-back" href="#/website"><svg class="ic"><use href="#i-chev-left"/></svg>Back</a>
+        <div class="onb-inner onb-inner-wide">
+          <h1 class="onb-title">Where do customers message you?</h1>
+          <p class="onb-sub">Pick one to start. Add the others any time.</p>
+
+          <div class="sample-chip" id="sampleChip" hidden>
+            <svg class="ic ic-sm"><use href="#i-store"/></svg>
+            Setting up with the sample store <b id="sampleChipDomain"></b>
+            <a href="#/website?own=1">Use my own website</a>
+          </div>
+
+          <div class="channels" role="radiogroup" aria-label="Channel">
+            <button class="channel is-selected" role="radio" aria-checked="true" data-channel="WhatsApp">
+              <div class="channel-art art-wa">
+                <span class="credit-pill">₹100 free credits</span>
+                <svg viewBox="0 0 48 48" class="brand-logo"><path fill="none" stroke="#25D366" stroke-width="4" d="M24 5a19 19 0 0 0-16.4 28.6L5 43l9.7-2.5A19 19 0 1 0 24 5z"/><path fill="#25D366" d="M17.3 14.6c.5 0 1 0 1.3.8l1.8 4.3c.2.4.1.9-.2 1.3l-1.3 1.5c-.3.3-.3.7-.1 1 1.6 2.8 3.9 4.9 6.8 6.3.4.2.8.1 1-.2l1.6-1.9c.3-.4.8-.5 1.2-.3l4.2 2c.5.2.7.7.7 1.2-.1 2.3-2.2 4.2-4.6 4.2-6.8-.4-14-7.4-14.2-14.3 0-2.6 1.9-5.9 1.8-5.9z"/></svg>
+              </div>
+              <div class="channel-body">
+                <h3>WhatsApp</h3>
+                <p class="channel-sub">Where most customers already are</p>
+                <ul>
+                  <li><svg class="ic"><use href="#i-megaphone"/></svg>Broadcast offers and launches</li>
+                  <li><svg class="ic"><use href="#i-cart"/></svg>Recover abandoned carts</li>
+                  <li><svg class="ic"><use href="#i-truck"/></svg>Send order and shipping updates</li>
+                </ul>
+              </div>
+            </button>
+
+            <button class="channel" role="radio" aria-checked="false" data-channel="Instagram">
+              <div class="channel-art art-ig">
+                <svg viewBox="0 0 48 48" class="brand-logo"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#962FBF"/></linearGradient></defs><rect x="5" y="5" width="38" height="38" rx="11" fill="none" stroke="url(#igg)" stroke-width="4.5"/><circle cx="24" cy="24" r="8.5" fill="none" stroke="url(#igg)" stroke-width="4.5"/><circle cx="34.5" cy="13.5" r="2.6" fill="#B7339C"/></svg>
+              </div>
+              <div class="channel-body">
+                <h3>Instagram</h3>
+                <span class="pill-gray">Unlimited comment to DM</span>
+                <p class="channel-sub">Turn followers into buyers</p>
+                <ul class="ig">
+                  <li><svg class="ic"><use href="#i-msg"/></svg>Auto-DM everyone who comments</li>
+                  <li><svg class="ic"><use href="#i-inbox"/></svg>Reply to every DM from one inbox</li>
+                  <li><svg class="ic"><use href="#i-bag"/></svg>Share products right in the chat</li>
+                </ul>
+              </div>
+            </button>
+
+            <button class="channel" role="radio" aria-checked="false" data-channel="Live chat">
+              <div class="channel-art art-lc">
+                <svg viewBox="0 0 48 48" class="brand-logo"><circle cx="24" cy="24" r="21" fill="#2450e5"/><path fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" d="M24 13.5a10.5 10.5 0 0 0-9.1 15.7L13.5 34.5l5.3-1.4A10.5 10.5 0 1 0 24 13.5z"/><circle cx="19.5" cy="24" r="1.6" fill="#fff"/><circle cx="24" cy="24" r="1.6" fill="#fff"/><circle cx="28.5" cy="24" r="1.6" fill="#fff"/></svg>
+              </div>
+              <div class="channel-body">
+                <h3>Live chat</h3>
+                <p class="channel-sub">A chat widget for your website</p>
+                <ul class="blue">
+                  <li><svg class="ic"><use href="#i-pointer"/></svg>Answer shoppers while they browse</li>
+                  <li><svg class="ic"><use href="#i-bot"/></svg>Let AI handle common questions</li>
+                  <li><svg class="ic"><use href="#i-inbox"/></svg>Every chat lands in one inbox</li>
+                </ul>
+              </div>
+            </button>
+
+            <button class="channel" role="radio" aria-checked="false" data-channel="Messenger">
+              <div class="channel-art art-lc">
+                <svg viewBox="0 0 48 48" class="brand-logo"><circle cx="24" cy="24" r="21" fill="#1877F2"/><path fill="#fff" d="M26.6 45V30.4h4.6l.8-5.6h-5.4v-3.5c0-1.6.5-2.7 2.8-2.7h2.8v-5c-.5-.1-2.2-.2-4.1-.2-4.1 0-6.8 2.5-6.8 7v4.4h-4.6v5.6h4.6V45z"/></svg>
+              </div>
+              <div class="channel-body">
+                <h3>Messenger</h3>
+                <p class="channel-sub">Chats from your Facebook Page</p>
+                <ul class="blue">
+                  <li><svg class="ic"><use href="#i-msg"/></svg>Reply to every Page message</li>
+                  <li><svg class="ic"><use href="#i-template"/></svg>Auto-reply to post comments</li>
+                  <li><svg class="ic"><use href="#i-headset"/></svg>Hand off to your team anytime</li>
+                </ul>
+              </div>
+            </button>
+          </div>
+
+          <p class="onb-foot"><strong>Your 14-day trial starts when you connect.</strong> Your agent is already set up, and AI replies turn on with the first channel.</p>
+          <a class="btn btn-primary btn-block onb-connect" id="channelConnect" href="#/">Connect WhatsApp</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ── "No website yet?" modal ── -->
+    <div class="modal-backdrop" id="noSiteModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="noSiteTitle">
+        <button class="icon-btn modal-x" id="noSiteClose" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+        <h2 id="noSiteTitle">No website yet?</h2>
+        <p class="modal-sub">Spur needs a website or a Shopify store to set up your account. Until then, you can:</p>
+        <div class="opt-list">
+          <!-- NEW option -->
+          <button class="opt opt-new" id="useSampleStore">
+            <span class="opt-icon"><svg class="ic"><use href="#i-store"/></svg></span>
+            <span class="opt-text">
+              <span class="opt-title">Use a sample store <span class="opt-badge">Recommended</span></span>
+              <span class="opt-desc">Set up your own account with demo products. Swap in your site later.</span>
+            </span>
+            <svg class="ic opt-arrow"><use href="#i-chev-right"/></svg>
+          </button>
+          <button class="opt">
+            <span class="opt-icon"><svg class="ic"><use href="#i-compass"/></svg></span>
+            <span class="opt-text">
+              <span class="opt-title">Explore Spur without an account</span>
+              <span class="opt-desc">Look around a ready-made demo account.</span>
+            </span>
+            <svg class="ic opt-arrow"><use href="#i-chev-right"/></svg>
+          </button>
+          <button class="opt">
+            <span class="opt-icon"><svg class="ic"><use href="#i-calendar"/></svg></span>
+            <span class="opt-text">
+              <span class="opt-title">Book a demo call with our team</span>
+              <span class="opt-desc">We'll help you get set up.</span>
+            </span>
+            <svg class="ic opt-arrow"><use href="#i-arrow-ur"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="page.js"></script>
+  <script src="onboarding.js"></script>
+  <script src="ai-spark.js"></script>
+</body>
+</html>

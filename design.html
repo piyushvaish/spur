@@ -15,6 +15,10 @@
     .wrap { max-width:1040px; margin:0 auto; padding:40px 20px 56px; }
     h1 { font-size:clamp(24px,3.6vw,32px); letter-spacing:-.02em; margin:0 0 8px; }
     .lede { color:var(--ink-2); margin:0 0 20px; max-width:640px; }
+    .demo-links { margin:0 0 36px; padding-left:20px; font-size:15px; }
+    .demo-links li { margin-bottom:4px; }
+    .demo-links a { color:var(--blue); font-weight:500; text-decoration:none; }
+    .demo-links a:hover { text-decoration:underline; }
     .btns { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px; }
     .btn { display:inline-flex; align-items:center; height:38px; padding:0 16px; border-radius:6px; font-weight:500; font-size:14px; text-decoration:none; }
     .btn-primary { background:var(--blue); color:#fff; }
@@ -41,10 +45,10 @@
   <div class="wrap">
     <h1>Spur onboarding: two small fixes</h1>
     <p class="lede">Brands without a website hit a dead end during setup, and the AI assistant sits unnoticed in the top bar. Here is how I fixed both.</p>
-    <div class="btns">
-      <a class="btn btn-outline" href="no-website-flow.html">Try the no-website flow →</a>
-      <a class="btn btn-outline" href="ai-animation.html">See the AI animation →</a>
-    </div>
+    <ol class="demo-links">
+      <li><a href="no-website-flow.html">Try the no-website flow</a></li>
+      <li><a href="ai-animation.html">See the AI animation</a></li>
+    </ol>
 
     <section>
       <h2>1 · “No website yet?” → Use a sample store</h2>
